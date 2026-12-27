@@ -9,6 +9,7 @@ import {
   Wand2,
 } from 'lucide-react';
 import { REQUEST_TEMPLATES } from '../data/templates';
+import FileUpload from '../components/FileUpload';
 
 export default function NewAnalysisPage({
   serverStatus,
@@ -158,6 +159,10 @@ export default function NewAnalysisPage({
               </span>
             </div>
 
+            <FileUpload
+              disabled={isAnalyzing}
+              onText={(text) => { setRawRequest(text); setValidationError(''); }}
+            />
             <textarea
               id="raw-request"
               className="textarea"
